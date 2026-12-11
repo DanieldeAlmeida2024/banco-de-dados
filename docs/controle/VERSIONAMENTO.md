@@ -4,9 +4,13 @@ Versão inicial: **1.0.0**, em 11/11/2026. Código auditado: `388ff5f952d55b4511
 
 | ID | Arquivo | Versão | Motivo |
 |---|---|---|---|
-| DB-ESTUDO-PROJ | [Projeto](../projeto/ESPECIFICACAO.md) | 2.0.0 | Faixa de IDs aceita no serviço e erro de uso do CLI |
+| DB-ESTUDO-PROJ | [Projeto](../projeto/ESPECIFICACAO.md) | 2.0.1 | Encerramento da conexão em memória pela CLI |
 | DB-ESTUDO-UML | [Arquitetura/UML](../uml/README.md) | 1.0.0 | Componentes, dados, fluxos |
-| DB-ESTUDO-TST | [Plano de testes](../testes/PLANO_DE_TESTES.md) | 1.1.0 | Casos DB-T16–18 para o limite de IDs |
+| DB-ESTUDO-TST | [Plano de testes](../testes/PLANO_DE_TESTES.md) | 1.2.0 | Caso DB-T19 para fechamento no sucesso e no erro |
+
+### Revisão de 11/12/2026
+
+A CLI fecha seu repositório em `finally`. O caso DB-T19 verifica a conexão real em memória após um comando concluído e após um erro do `argparse`.
 
 ### Revisão de 24/11/2026
 

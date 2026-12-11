@@ -15,8 +15,9 @@ def executar(argumentos=None):
     atualizar = comandos.add_parser('atualizar'); atualizar.add_argument('id', type=int); atualizar.add_argument('--nome', required=True); atualizar.add_argument('--email', required=True)
     excluir = comandos.add_parser('excluir'); excluir.add_argument('id', type=int)
     args = parser.parse_args(argumentos)
-    servico = ServicoPessoas(RepositorioPessoas(args.banco))
+    repositorio = RepositorioPessoas(args.banco)
     try:
+        servico = ServicoPessoas(repositorio)
         if args.comando == 'cadastrar': resposta = {'id': servico.cadastrar(args.nome, args.email)}
         elif args.comando == 'listar': resposta = servico.listar()
         elif args.comando == 'consultar': resposta = servico.consultar(args.id)
@@ -24,6 +25,8 @@ def executar(argumentos=None):
         else: resposta = {'excluido': servico.excluir(args.id)}
     except ErroValidacao as erro:
         parser.error(str(erro))
+    finally:
+        repositorio.fechar()
     print(json.dumps(resposta, ensure_ascii=False, indent=2))
     return 0
 
