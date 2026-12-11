@@ -3,9 +3,13 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 from aplicacao.repositorio import RepositorioPessoas
 from aplicacao.servico import ErroValidacao, ServicoPessoas
+from principal import executar
 
 class PersistenciaSegura(unittest.TestCase):
     def setUp(self):
@@ -101,3 +105,23 @@ class PersistenciaSegura(unittest.TestCase):
         with self.assertRaises(sqlite3.ProgrammingError):
             failed.execute('SELECT 1')
         self.assertEqual([], self.servico.listar())
+
+    def test_cli_fecha_conexao_em_memoria_apos_sucesso_e_erro(self):
+        for argumentos, codigo in ((['listar'], 0), (['consultar', '0'], 2)):
+            with self.subTest(argumentos=argumentos):
+                repo = RepositorioPessoas(':memory:')
+                with repo._sessao() as conexao:
+                    pass
+                try:
+                    with patch('principal.RepositorioPessoas', return_value=repo), \
+                            redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+                        if codigo == 0:
+                            self.assertEqual(0, executar(['--banco', ':memory:', *argumentos]))
+                        else:
+                            with self.assertRaises(SystemExit) as saida:
+                                executar(['--banco', ':memory:', *argumentos])
+                            self.assertEqual(codigo, saida.exception.code)
+                    with self.assertRaises(sqlite3.ProgrammingError):
+                        conexao.execute('SELECT 1')
+                finally:
+                    repo.fechar()

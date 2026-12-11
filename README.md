@@ -54,3 +54,5 @@ O serviço rejeita formatos malformados como dois arrobas, espaços, domínio se
 Os comandos `consultar`, `atualizar` e `excluir` aceitam IDs inteiros de 1 a 9223372036854775807, o limite positivo do SQLite. O serviço rejeita `bool` e valores fora da faixa com `ErroValidacao`. No CLI, um ID fora da faixa exibe uma mensagem de uso e retorna código 2.
 
 Tipos não textuais de nome/e-mail geram `ErroValidacao`. Em SQLite de arquivo cada transação fecha a conexão mesmo sob exceção; no modo `:memory:` a mesma instância preserva a conexão, liberável por `fechar()`. Testes em `tests/test_db_safety.py`, sem banco externo.
+
+Ao terminar um comando, a CLI libera o repositório que abriu, inclusive quando recebe um erro de validação. Isso também encerra a conexão de `:memory:` quando `executar()` é chamado dentro de outro programa Python.

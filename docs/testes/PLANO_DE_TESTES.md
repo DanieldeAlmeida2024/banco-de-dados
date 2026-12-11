@@ -52,3 +52,7 @@ Executáveis em `tests/test_db_safety.py`. O escopo não inclui teste de concorr
 | DB-T18 | Executar os três comandos do CLI com ID 9223372036854775808 | Código 2 e mensagem com o limite aceito, sem traceback |
 
 Os casos estão em `tests/test_db_safety.py` e usam banco temporário ou em memória.
+
+## DB-T19 — encerramento da conexão pela CLI
+
+O teste executa a CLI dentro do processo com SQLite em memória. Confere que a conexão está fechada depois de `listar` e depois de uma consulta com ID inválido que retorna código 2.
