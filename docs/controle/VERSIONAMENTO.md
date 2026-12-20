@@ -12,6 +12,10 @@ Versão inicial: **1.0.0**, em 11/11/2026. Código auditado: `388ff5f952d55b4511
 
 Uma instância em memória fechada recusa novas operações com `sqlite3.ProgrammingError`. DB-T20 confirma que repetir `fechar()` é seguro e que a instância não abre um banco vazio ao ser reutilizada.
 
+Na revisão do [commit integrado](https://github.com/DanieldeAlmeida2024/banco-de-dados/commit/22094a42b7f918a5ad08a26e3b5b175425403535), os 15 testes passaram localmente e no [CI da main](https://github.com/DanieldeAlmeida2024/banco-de-dados/actions/runs/50685438906). A verificação local também executou cadastro, consulta, exclusão e listagem em processos separados com SQLite temporário.
+
+A revisão identificou o aviso de Node.js 20 no workflow. Checkout 7.0.1 e setup-python 6.3.0 usam Node.js 24, com a suíte em Python 3.12.
+
 ### Revisão de 11/12/2026
 
 A CLI fecha seu repositório em `finally`. O caso DB-T19 verifica a conexão real em memória após um comando concluído e após um erro do `argparse`.
