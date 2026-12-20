@@ -55,4 +55,6 @@ Os comandos `consultar`, `atualizar` e `excluir` aceitam IDs inteiros de 1 a 922
 
 Tipos não textuais de nome/e-mail geram `ErroValidacao`. Em SQLite de arquivo cada transação fecha a conexão mesmo sob exceção; no modo `:memory:` a mesma instância preserva a conexão, liberável por `fechar()`. Testes em `tests/test_db_safety.py`, sem banco externo.
 
+Depois de `fechar()`, operações na instância em memória geram `sqlite3.ProgrammingError`. Para começar outro banco em memória, crie uma instância de `RepositorioPessoas`.
+
 Ao terminar um comando, a CLI libera o repositório que abriu, inclusive quando recebe um erro de validação. Isso também encerra a conexão de `:memory:` quando `executar()` é chamado dentro de outro programa Python.

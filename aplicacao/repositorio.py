@@ -20,7 +20,9 @@ class RepositorioPessoas:
 
     @contextmanager
     def _sessao(self):
-        if self._memoria is not None:
+        if self.caminho_banco == ':memory:':
+            if self._memoria is None:
+                raise sqlite3.ProgrammingError('O repositório em memória está fechado.')
             with self._memoria:
                 yield self._memoria
         else:

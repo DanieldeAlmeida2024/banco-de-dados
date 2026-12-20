@@ -1,6 +1,6 @@
 # Laboratório SQLite — plano de testes
 
-> **Documento DB-ESTUDO-TST** | v1.1.0 | 2026-11-24 | [Controle de versões](../controle/VERSIONAMENTO.md)
+> **Documento DB-ESTUDO-TST** | v1.3.0 | 2026-12-20 | [Controle de versões](../controle/VERSIONAMENTO.md)
 > Análise do código efetivo deste repositório; cenários “pendente” não representam testes executados.
 
 
@@ -56,3 +56,7 @@ Os casos estão em `tests/test_db_safety.py` e usam banco temporário ou em mem�
 ## DB-T19 — encerramento da conexão pela CLI
 
 O teste executa a CLI dentro do processo com SQLite em memória. Confere que a conexão está fechada depois de `listar` e depois de uma consulta com ID inválido que retorna código 2.
+
+## DB-T20 — reuso de repositório em memória fechado
+
+Depois de cadastrar e fechar duas vezes, `preparar()` e `listar()` devem lançar `sqlite3.ProgrammingError`. O teste confirma que a instância não abre outra conexão.

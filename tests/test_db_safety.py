@@ -92,6 +92,21 @@ class PersistenciaSegura(unittest.TestCase):
         finally:
             repo.fechar()
 
+    def test_repositorio_em_memoria_fechado_nao_abre_banco_novo(self):
+        repo = RepositorioPessoas(':memory:')
+        self.addCleanup(repo.fechar)
+        servico = ServicoPessoas(repo)
+        servico.cadastrar('Pessoa Memoria', 'memoria@example.com')
+        repo.fechar()
+        repo.fechar()
+
+        with patch.object(repo, '_conectar') as conectar:
+            for operacao in (repo.preparar, servico.listar):
+                with self.subTest(operacao=operacao.__name__):
+                    with self.assertRaisesRegex(sqlite3.ProgrammingError, 'fechado'):
+                        operacao()
+            conectar.assert_not_called()
+
     def test_conexao_arquivo_fecha_apos_sucesso_e_erro(self):
         with self.repo._sessao() as conn:
             self.assertEqual(1, conn.execute('SELECT 1').fetchone()[0])
