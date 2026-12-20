@@ -4,9 +4,13 @@ Versão inicial: **1.0.0**, em 11/11/2026. Código auditado: `388ff5f952d55b4511
 
 | ID | Arquivo | Versão | Motivo |
 |---|---|---|---|
-| DB-ESTUDO-PROJ | [Projeto](../projeto/ESPECIFICACAO.md) | 2.0.1 | Encerramento da conexão em memória pela CLI |
+| DB-ESTUDO-PROJ | [Projeto](../projeto/ESPECIFICACAO.md) | 2.0.2 | Reuso de uma instância em memória fechada |
 | DB-ESTUDO-UML | [Arquitetura/UML](../uml/README.md) | 1.0.0 | Componentes, dados, fluxos |
-| DB-ESTUDO-TST | [Plano de testes](../testes/PLANO_DE_TESTES.md) | 1.2.0 | Caso DB-T19 para fechamento no sucesso e no erro |
+| DB-ESTUDO-TST | [Plano de testes](../testes/PLANO_DE_TESTES.md) | 1.3.0 | Caso DB-T20 para operações após fechamento |
+
+### Revisão de 20/12/2026
+
+Uma instância em memória fechada recusa novas operações com `sqlite3.ProgrammingError`. DB-T20 confirma que repetir `fechar()` é seguro e que a instância não abre um banco vazio ao ser reutilizada.
 
 ### Revisão de 11/12/2026
 

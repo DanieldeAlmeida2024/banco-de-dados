@@ -1,6 +1,6 @@
 # Laboratório SQLite — especificação funcional
 
-> **Documento DB-ESTUDO-PROJ** | v2.0.1 | 2026-12-11 | [Controle de versões](../controle/VERSIONAMENTO.md)
+> **Documento DB-ESTUDO-PROJ** | v2.0.2 | 2026-12-20 | [Controle de versões](../controle/VERSIONAMENTO.md)
 > Análise do código efetivo deste repositório; cenários “pendente” não representam testes executados.
 
 
@@ -15,6 +15,8 @@ Aplicação de linha de comando para cadastrar, listar, consultar, atualizar e e
 5. A CLI apresenta JSON em UTF-8; erros de validação são repassados ao `argparse`.
 
 A CLI fecha o repositório que abriu ao sair do comando, inclusive se a inicialização do serviço ou a operação falhar. A conexão em memória tem a mesma duração do comando.
+
+Quando um chamador usa `RepositorioPessoas(':memory:')` diretamente, `fechar()` pode ser chamado mais de uma vez. Qualquer operação posterior na instância fechada lança `sqlite3.ProgrammingError`. Um novo banco em memória exige uma nova instância.
 
 ## Contrato de dados
 A tabela `pessoas` possui `id INTEGER PRIMARY KEY AUTOINCREMENT`, `nome TEXT NOT NULL CHECK(length(nome)>0)` e `email TEXT NOT NULL UNIQUE`. O serviço exige nome com 2–120 caracteres e e-mail com 6–254 caracteres, parte local não vazia e domínio com pelo menos um ponto. A validação verifica o formato e a unicidade no banco. A existência da caixa postal fica fora do contrato.
